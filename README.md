@@ -1,5 +1,7 @@
 # laravel-rtl-starter
 
+Part of [Arabikit](https://mohamed-haroun.github.io/arabikit/), Arabic-first Laravel packages.
+
 Arabic-first scaffolding for Laravel: the locale lives in the URL, the page gets the right `dir`, and the font is your choice instead of mine.
 
 [العربية](#بالعربي) | English
