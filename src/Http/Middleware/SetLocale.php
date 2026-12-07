@@ -6,27 +6,46 @@ namespace MohamedHaroun\RtlStarter\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use MohamedHaroun\RtlStarter\Locale;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Picks the locale from ?lang=, then the session, then the app default.
- * Only locales listed in config('rtl-starter.locales') are accepted.
+ * Sets the app locale from the {locale} route parameter, and refuses a locale
+ * that is not in config('rtl-starter.locales').
+ *
+ *     Route::prefix('{locale}')->middleware(SetLocale::class)->group(function () {
+ *         Route::get('/', Home::class)->name('home');
+ *     });
+ *
+ * The session fallback is off by default. Turn on `session_fallback` if you are
+ * migrating from a ?lang= setup and still have pages without the prefix.
  */
 final class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $allowed = config('rtl-starter.locales', ['ar', 'en']);
-        $locale = $request->query('lang');
+        $locale = $request->route()?->parameter(Locale::parameter());
 
-        if (is_string($locale) && in_array($locale, $allowed, true)) {
-            $request->session()->put('locale', $locale);
+        if (is_string($locale) && $locale !== '') {
+            if (! Locale::isAllowed($locale)) {
+                abort(404);
+            }
+
+            app()->setLocale($locale);
+
+            if (config('rtl-starter.session_fallback', false) && $request->hasSession()) {
+                $request->session()->put('locale', $locale);
+            }
+
+            return $next($request);
         }
 
-        $locale = $request->session()->get('locale', config('app.locale'));
+        if (config('rtl-starter.session_fallback', false) && $request->hasSession()) {
+            $stored = $request->session()->get('locale');
 
-        if (in_array($locale, $allowed, true)) {
-            app()->setLocale($locale);
+            if (is_string($stored) && Locale::isAllowed($stored)) {
+                app()->setLocale($stored);
+            }
         }
 
         return $next($request);
