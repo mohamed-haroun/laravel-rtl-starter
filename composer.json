@@ -1,27 +1,49 @@
 {
     "name": "mohamed-haroun/laravel-rtl-starter",
-    "description": "Arabic-first RTL kit for Laravel: locale switcher middleware, RTL Blade layout, Arabic validation messages.",
-    "keywords": ["laravel", "rtl", "arabic", "blade", "i18n", "localization", "tailwind"],
+    "description": "Arabic-first RTL kit for Laravel: locale in the URL, RTL Blade layout, a curated list of Arabic web fonts, and validation messages without the guesswork.",
+    "keywords": [
+        "laravel",
+        "rtl",
+        "arabic",
+        "blade",
+        "i18n",
+        "localization",
+        "fonts",
+        "tailwind"
+    ],
     "license": "MIT",
     "type": "library",
-    "authors": [{"name": "Mohamed Haroun"}],
+    "authors": [
+        {
+            "name": "Mohamed Haroun"
+        }
+    ],
     "require": {
         "php": "^8.2",
-        "illuminate/http": "^11.0|^12.0",
-        "illuminate/support": "^11.0|^12.0"
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0"
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.0"
     },
     "autoload": {
-        "psr-4": {"MohamedHaroun\\RtlStarter\\": "src/"}
+        "psr-4": {
+            "MohamedHaroun\\RtlStarter\\": "src/"
+        }
     },
     "autoload-dev": {
-        "psr-4": {"MohamedHaroun\\RtlStarter\\Tests\\": "tests/"}
+        "psr-4": {
+            "MohamedHaroun\\RtlStarter\\Tests\\": "tests/"
+        }
     },
     "extra": {
         "laravel": {
-            "providers": ["MohamedHaroun\\RtlStarter\\RtlStarterServiceProvider"]
+            "providers": [
+                "MohamedHaroun\\RtlStarter\\RtlStarterServiceProvider"
+            ]
         }
     },
     "minimum-stability": "stable"
