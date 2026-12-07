@@ -17,7 +17,6 @@ final class RtlStarterServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'rtl');
-        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'rtl');
 
         Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'rtl');
 
@@ -26,9 +25,5 @@ final class RtlStarterServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../config/rtl-starter.php' => config_path('rtl-starter.php'),
         ], 'rtl-starter-config');
-
-        $this->publishes([
-            __DIR__.'/../resources/lang/ar' => lang_path('ar'),
-        ], 'rtl-starter-lang');
     }
 }
